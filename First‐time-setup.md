@@ -1,6 +1,6 @@
 # First-time setup
 
-This page walks through the browser installer that runs the first time you open a new RivetIT server. It is for the administrator who installs RivetIT. Everyone else can skip to [Getting started](01-getting-started.md).
+This page walks through the browser installer that runs the first time you open a new RivetIT server. It is for the administrator who installs RivetIT. Everyone else can skip to [Getting started](https://github.com/TheTractorHacker/RivetIT/wiki/Getting-started).
 
 | | |
 |---|---|
@@ -14,15 +14,15 @@ The installer connects RivetIT to its database, creates the first administrator,
 
 Before you start you need:
 
-- A running RivetIT web server (Docker Compose or the `deploy/install.sh` script; see [Deployment](../DEPLOYMENT.md)).
+- A running RivetIT web server (Docker Compose or the `deploy/install.sh` script; see [Deployment](https://github.com/TheTractorHacker/RivetIT/blob/main/docs/DEPLOYMENT.md)).
 - An **empty database** and a database user that can create tables in it. The installer does not create the database for you.
 - The address you will use to open RivetIT, ideally a proper host name with HTTPS.
 
-If you prefer the command line, `scripts/setup_cli.php` does the same job without a browser, and `deploy/full-restore-deploy.sh` installs the server, restores a backup and hardens it in one interactive run. Both are described in [Deployment](../DEPLOYMENT.md). The rest of this page is about the browser installer.
+If you prefer the command line, `scripts/setup_cli.php` does the same job without a browser, and `deploy/full-restore-deploy.sh` installs the server, restores a backup and hardens it in one interactive run. Both are described in [Deployment](https://github.com/TheTractorHacker/RivetIT/blob/main/docs/DEPLOYMENT.md). The rest of this page is about the browser installer.
 
 ## A quick tour
 
-![The installer's welcome page with the six numbered steps in the left menu and the Begin Setup button](images/setup-wizard/01-welcome.png)
+![The installer's welcome page with the six numbered steps in the left menu and the Begin Setup button](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/01-welcome.png)
 
 *Figure 1 — The welcome page. The left menu lists the six steps. Click **Begin Setup** to start.*
 
@@ -36,7 +36,7 @@ You can leave the installer and come back. A step saves its answers when you pre
 
 **Step 1 - Check the server**
 
-![The Setup Checks table with a green tick or red cross beside each check](images/setup-wizard/02-checks.png)
+![The Setup Checks table with a green tick or red cross beside each check](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/02-checks.png)
 
 *Figure 2 — Step 1, Setup Checks. Green ticks are good. Red crosses are worth reading, but none of them stops you from continuing.*
 
@@ -55,7 +55,7 @@ You can leave the installer and come back. A step saves its answers when you pre
 
 **Step 2 - Connect the database**
 
-![The database form with Database Name, Database Host, Database User and Database Password](images/setup-wizard/03-database.png)
+![The database form with Database Name, Database Host, Database User and Database Password](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/03-database.png)
 
 *Figure 3 — Step 2, Connect your Database.*
 
@@ -68,7 +68,7 @@ The installer tests the connection first. If it fails, you see the database's ow
 
 **Step 3 - Create the first administrator**
 
-![The first-user form with Name, Email, Password and Avatar](images/setup-wizard/04-first-user.png)
+![The first-user form with Name, Email, Password and Avatar](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/04-first-user.png)
 
 *Figure 4 — Step 3, Create your first user.*
 
@@ -79,18 +79,18 @@ This person becomes the administrator and signs in with this email address and p
 
 **Step 4 - Describe your company**
 
-![The company form with Company Name, Logo, address, Country, Phone, Email, Website and Tax ID](images/setup-wizard/05-company.png)
+![The company form with Company Name, Logo, address, Country, Phone, Email, Website and Tax ID](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/05-company.png)
 
 *Figure 5 — Step 4, Company Details.*
 
 7. Enter the **Company Name** and **Country**; both are required. Add a **Logo**, address, **Phone**, **Email** and **Website** if you want them. **Tax ID** is optional.
 8. Click **Next (Localization)**.
 
-These details appear on the company record and in emails. You can change all of them later in Administration → Settings → **Company Details** (see [Administration: settings](13-administration-settings.md#update-company-details)).
+These details appear on the company record and in emails. You can change all of them later in Administration → Settings → **Company Details** (see [Administration: settings](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance#update-company-details)).
 
 **Step 5 - Choose region and language**
 
-![The region form with Language, Currency and Timezone drop-downs](images/setup-wizard/06-localization.png)
+![The region form with Language, Currency and Timezone drop-downs](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/06-localization.png)
 
 *Figure 6 — Step 5, Region and Language.*
 
@@ -99,7 +99,7 @@ These details appear on the company record and in emails. You can change all of 
 
 **Step 6 - Privacy and finish**
 
-![The Privacy step stating that RivetIT collects and sends no telemetry, with the post-installation reminders](images/setup-wizard/07-telemetry.png)
+![The Privacy step stating that RivetIT collects and sends no telemetry, with the post-installation reminders](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/07-telemetry.png)
 
 *Figure 7 — Step 6, Privacy. The page confirms that nothing is sent anywhere, then lists the housekeeping still to do.*
 
@@ -109,15 +109,15 @@ RivetIT collects and sends no telemetry. This step only reminds you what is left
 
 ### After the installer
 
-1. **Sign in.** Go to the sign-in page and use the email and password from step 3. The page and its options are described in [Getting started](01-getting-started.md#signing-in).
-2. **Turn on the scheduler.** Installing does not switch on scheduled work. Both Docker Compose and `deploy/install.sh` run RivetIT's cron job every few minutes, but the job does nothing until you open Administration → Settings → **Notifications**, tick **Enable Cron Job** and save. Email reminders, expiry alerts, recurring tickets, ticket automation and automatic backups all wait for this switch. See [Keep scheduled jobs running](13-administration-settings.md#keep-scheduled-jobs-running).
-3. **Set up backups.** Administration → **Maintenance → Backup** downloads, stores and schedules backups. Do this before you enter real data (see [Back up RivetIT](13-administration-settings.md#back-up-rivetit)).
+1. **Sign in.** Go to the sign-in page and use the email and password from step 3. The page and its options are described in [Getting started](https://github.com/TheTractorHacker/RivetIT/wiki/Getting-started#signing-in).
+2. **Turn on the scheduler.** Installing does not switch on scheduled work. Both Docker Compose and `deploy/install.sh` run RivetIT's cron job every few minutes, but the job does nothing until you open Administration → Settings → **Notifications**, tick **Enable Cron Job** and save. Email reminders, expiry alerts, recurring tickets, ticket automation and automatic backups all wait for this switch. See [Keep scheduled jobs running](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance#keep-scheduled-jobs-running).
+3. **Set up backups.** Administration → **Maintenance → Backup** downloads, stores and schedules backups. Do this before you enter real data (see [Back up RivetIT](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance#back-up-rivetit)).
 4. **Turn on the modules you will use.** Ticketing, IT Documentation, Knowledge Base, Training, Live Chat and the Department Portal are switched on under Administration → Settings → **Modules**.
-5. **Add your team.** Create agent accounts under Administration → Users (see [Administration: users and security](12-administration-users-and-security.md)), then your departments and people.
+5. **Add your team.** Create agent accounts under Administration → Users (see [Administration: users and security](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-Users-Roles-and-Security)), then your departments and people.
 
 ### If sign-in shows an HTTPS message
 
-![A plain page reading: Login is restricted as RivetIT defaults to HTTPS-only for enhanced security](images/setup-wizard/08-first-sign-in.png)
+![A plain page reading: Login is restricted as RivetIT defaults to HTTPS-only for enhanced security](https://raw.githubusercontent.com/TheTractorHacker/RivetIT/main/docs/user-guide/images/setup-wizard/08-first-sign-in.png)
 
 *Figure 8 — What you see when you open the sign-in page over plain `http://` on a default install.*
 
@@ -136,9 +136,9 @@ If you are moving RivetIT to a new server, you can restore a backup instead of c
 4. Wait. Large backups take several minutes; do not close the page. When it finishes you land on the sign-in page. Sign in with an account from the old server.
 5. Check the passwords RivetIT stores for outgoing and incoming mail, integrations and webhooks (see the note below).
 
-The restore **replaces everything**. It drops every table in the database and empties the `uploads` folder before loading the backup, so only use it on an empty or disposable database. The uploaded files are checked as they are unpacked: files that look like scripts or executables are rejected and the restore stops with a list of the ones it refused. A `.zip` from the app's own backup screen is what this form expects. The encrypted `backup-*.tar.gz.enc` files made by the server's disaster-recovery timer are restored with `deploy/restore.sh` on the command line instead (see [Deployment](../DEPLOYMENT.md#42-deploybackupsh-the-actual-dr-mechanism)).
+The restore **replaces everything**. It drops every table in the database and empties the `uploads` folder before loading the backup, so only use it on an empty or disposable database. The uploaded files are checked as they are unpacked: files that look like scripts or executables are rejected and the restore stops with a list of the ones it refused. A `.zip` from the app's own backup screen is what this form expects. The encrypted `backup-*.tar.gz.enc` files made by the server's disaster-recovery timer are restored with `deploy/restore.sh` on the command line instead (see [Deployment](https://github.com/TheTractorHacker/RivetIT/blob/main/docs/DEPLOYMENT.md#42-deploybackupsh-the-actual-dr-mechanism)).
 
-> **Stored secrets may need re-entering.** Mail, integration and webhook passwords are encrypted with a key that lives in `config.php` on the old server, not in the database. The backup carries a copy of that key in its `backup-manifest.json`, but the browser restore does not apply it. A fresh install has its own new key, so those saved passwords may no longer decrypt. Re-enter them under Administration → Settings after a restore (mail under **Mail**, integrations and webhooks under their own settings pages; see [Administration: settings](13-administration-settings.md)).
+> **Stored secrets may need re-entering.** Mail, integration and webhook passwords are encrypted with a key that lives in `config.php` on the old server, not in the database. The backup carries a copy of that key in its `backup-manifest.json`, but the browser restore does not apply it. A fresh install has its own new key, so those saved passwords may no longer decrypt. Re-enter them under Administration → Settings after a restore (mail under **Mail**, integrations and webhooks under their own settings pages; see [Administration: settings](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance)).
 
 ## Reference
 
@@ -157,12 +157,12 @@ The restore **replaces everything**. It drops every table in the database and em
 
 - Open the installer using the final address people will use. RivetIT stores that host name as its base address, and links in emails are built from it.
 - Use a strong, unique password for the first administrator, and add a second administrator soon so you are not locked out if one account has a problem.
-- Keep `config.php` private and include it in your server backups. It holds the key that protects stored mail, integration and webhook passwords. The app's own `.zip` backup does not contain `config.php`; it carries only a copy of that key in its manifest, which is readable unless you set a **Backup encryption passphrase** (see [Back up RivetIT](13-administration-settings.md#back-up-rivetit)).
+- Keep `config.php` private and include it in your server backups. It holds the key that protects stored mail, integration and webhook passwords. The app's own `.zip` backup does not contain `config.php`; it carries only a copy of that key in its manifest, which is readable unless you set a **Backup encryption passphrase** (see [Back up RivetIT](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance#back-up-rivetit)).
 - If the installer is reachable after you finish, it is not a security problem: it only redirects to the sign-in page once `config.php` says setup is complete.
 
 ## Related guides
 
-- [Getting started](01-getting-started.md): sign in and learn the layout.
-- [Administration: settings](13-administration-settings.md): change company details, turn on the scheduler, set up backups and mail.
-- [Administration: users and security](12-administration-users-and-security.md): add agents and set roles.
-- [Deployment](../DEPLOYMENT.md): install options, backups and restore from the command line.
+- [Getting started](https://github.com/TheTractorHacker/RivetIT/wiki/Getting-started): sign in and learn the layout.
+- [Administration: settings](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-System-Settings-Mail-Integrations-and-Maintenance): change company details, turn on the scheduler, set up backups and mail.
+- [Administration: users and security](https://github.com/TheTractorHacker/RivetIT/wiki/Administration-Users-Roles-and-Security): add agents and set roles.
+- [Deployment](https://github.com/TheTractorHacker/RivetIT/blob/main/docs/DEPLOYMENT.md): install options, backups and restore from the command line.
